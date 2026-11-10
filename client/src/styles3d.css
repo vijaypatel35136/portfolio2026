@@ -1,0 +1,37 @@
+/* =============================================================================
+   3D ANIMATION LAYER — uses ONLY the existing design tokens (no new colours)
+   ============================================================================= */
+
+.scene3d-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+/* Cards follow the pointer smoothly while tilting */
+.tilt3d-active { transition: transform 80ms linear, border-color var(--transition-normal), box-shadow var(--transition-normal) !important; will-change: transform; }
+
+/* Hero: floating badges get mouse-driven depth (uses `translate`, so the
+   existing `float` keyframe animation keeps working) */
+#hero .float-badge {
+  translate: calc(var(--hx, 0) * 22px) calc(var(--hy, 0) * 22px);
+  transition: translate 200ms ease-out;
+}
+#hero .code-card { transform-origin: center; }
+
+/* 3D scroll-reveal: sections swing in with depth */
+.scroll-reveal, .scroll-reveal-up, .scroll-reveal-scale {
+  transform: perspective(1000px) rotateX(14deg) translateY(36px) translateZ(-40px);
+  transform-origin: 50% 100%;
+}
+.scroll-reveal-left  { transform: perspective(1000px) rotateY(14deg) translateX(-36px) translateZ(-40px); }
+.scroll-reveal-right { transform: perspective(1000px) rotateY(-14deg) translateX(36px) translateZ(-40px); }
+.scroll-reveal.visible, .scroll-reveal-up.visible, .scroll-reveal-scale.visible,
+.scroll-reveal-left.visible, .scroll-reveal-right.visible { transform: none; }
+
+/* Keep the 3D layer calm for users who ask for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scene3d-canvas { display: none; }
+  .scroll-reveal, .scroll-reveal-up, .scroll-reveal-scale,
+  .scroll-reveal-left, .scroll-reveal-right { transform: none; }
+}

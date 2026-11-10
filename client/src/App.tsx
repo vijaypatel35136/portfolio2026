@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import AppRoutes from './routes/AppRoutes'
+import Scene3D from './components/Scene3D'
+import Tilt3D from './components/Tilt3D'
 
 function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -66,6 +68,8 @@ function App() {
       </div>
       <div className="fixed inset-0 grid-bg pointer-events-none z-0" aria-hidden />
       <div className="fixed inset-0 noise pointer-events-none z-0" aria-hidden />
+      <Scene3D />
+      <Tilt3D />
 
       <div className="relative z-10">
         <AppRoutes darkMode={darkMode} setDarkMode={setDarkMode} />
