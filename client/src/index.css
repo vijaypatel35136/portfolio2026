@@ -922,7 +922,8 @@ html:not(.dark) .aurora i { opacity: 0.38; }
 
 /* Project slider display */
 .proj-thumb-slider {
-  position: relative; height: 175px;
+  /* position: relative;  */
+  height: 175px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-line);
 }
@@ -930,6 +931,9 @@ html:not(.dark) .aurora i { opacity: 0.38; }
 .proj-thumb-slider .slick-list,
 .proj-thumb-slider .slick-track {
   height: 100%;
+}
+.slick-slider{
+  position:static;
 }
 .proj-thumb-slider .slick-slide > div {
   height: 100%;
