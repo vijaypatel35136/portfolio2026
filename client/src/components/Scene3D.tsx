@@ -64,7 +64,7 @@ export default function Scene3D() {
     }
     let colors = readColors()
     const mo = new MutationObserver(() => { colors = readColors() })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-palette'] })
 
     const resize = () => {
       W = window.innerWidth; H = window.innerHeight

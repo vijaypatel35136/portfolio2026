@@ -55,8 +55,8 @@
         "addressRegion": "Gujarat",
         "addressCountry": "India"
       },
-      "email": "bhesaniyav38@gmail.com",
-      "telephone": "+91 95104 26764",
+      "email": "vijaypatel35136@gmail.com",
+      "telephone": "+91 84602 35136",
       "knowsAbout": [
         "Shopify Liquid Development",
         "Python Django Development",
@@ -87,8 +87,8 @@
       "name": "Vijay Bhesaniya - Shopify & Python Developer",
       "description": "Expert Shopify Liquid, Python Django & WordPress Developer specializing in eCommerce solutions and custom web applications.",
       "url": "https://vijaypatel35136.github.io/portfolio2026/",
-      "telephone": "+91 95104 26764",
-      "email": "bhesaniyav38@gmail.com",
+      "telephone": "+91 84602 35136",
+      "email": "vijaypatel35136@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Ahmedabad",
@@ -115,6 +115,8 @@
           var saved = localStorage.getItem('theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = saved ? saved === 'dark' : prefersDark;
+          var pal = localStorage.getItem('palette');
+          if (pal && pal !== 'teal') document.documentElement.setAttribute('data-palette', pal);
           if (isDark) {
             document.documentElement.classList.add('dark');
             document.documentElement.setAttribute('data-theme', 'dark');

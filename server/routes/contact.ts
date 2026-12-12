@@ -53,7 +53,6 @@ router.post('/', async (req, res) => {
         return res.status(500).json({ error: 'Failed to submit message' })
       }
       savedMessage = data
-      console.log('✅ Message saved to Supabase')
     } else {
       // Fallback to local database
       const result = await run(
@@ -61,7 +60,6 @@ router.post('/', async (req, res) => {
         [name, email, subject || '', message]
       )
       savedMessage = { id: result.lastInsertRowid }
-      console.log('✅ Message saved to local database')
     }
 
     // Send email notification to admin
@@ -155,7 +153,6 @@ router.put('/:id/read', async (req, res) => {
 router.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params
-    console.log('Server: Deleting message with ID:', id)
 
     // Try Supabase first if available
     if (supabase) {
@@ -169,12 +166,10 @@ router.delete('/:id', async (req, res) => {
         return res.status(500).json({ error: 'Failed to delete message' })
       }
 
-      console.log('Server: Message deleted successfully via Supabase')
       res.json({ success: true })
     } else {
       // Fallback to local database
       await run('DELETE FROM messages WHERE id = $1', [id])
-      console.log('Server: Message deleted successfully via local database')
       res.json({ success: true })
     }
   } catch (error) {

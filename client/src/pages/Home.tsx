@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import {
   ArrowRight, ArrowUpRight, Download, Mail, Phone, Linkedin, Github, ChevronUp, Terminal, Sparkles, Zap,
-  MapPin, Rocket, GraduationCap, Briefcase, ShoppingBag, Code2, Globe, Layers, Server, Wrench,
+  Image as ImageIcon, MapPin, Rocket, GraduationCap, Briefcase, ShoppingBag, Code2, Globe, Layers, Server, Wrench,
 } from 'lucide-react'
 import ContactForm from '../components/ContactForm'
 import ScrollReveal from '../components/ScrollReveal'
+import ImageGallery from '../components/ImageGallery'
 import { getProfile } from '../services/profileService'
 import { getSkills } from '../services/skillService'
 import { getExperiences } from '../services/experienceService'
@@ -120,60 +121,41 @@ function ProjectSkeleton() {
   )
 }
 
-// Helper component for project images
-function ProjectImages({ project, index }: { project: Project; index: number }) {
-  const images = project.images || (project.image_url ? [project.image_url] : [])
-  const hasImages = images.length > 0
+// Image-count badge: click opens the gallery slider (never follows the card link)
+function ImageCountBadge({ count, onOpen, label }: { count: number; onOpen: () => void; label: string }) {
+  if (count < 1) return null
+  return (
+    <button
+      type="button"
+      className="img-count-badge"
+      aria-label={`View ${count} image${count > 1 ? 's' : ''} of ${label}`}
+      title={`View ${count} image${count > 1 ? 's' : ''}`}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); onOpen() }}
+    >
+      <ImageIcon size={13} strokeWidth={2.4} />
+      <span className="n">{count}</span>
+    </button>
+  )
+}
 
-  if (!hasImages) {
-    // Fallback to gradient thumbnail with initial letter
-    return (
-      <div className={`proj-thumb t${index % 3}`}>
-        {project.category && <span className="skill-tag accent-teal">{project.category}</span>}
-        <span className="proj-initial">{project.name.charAt(0).toUpperCase()}</span>
-        <span className="proj-arrow"><ArrowUpRight size={17} /></span>
-      </div>
-    )
-  }
-
-  if (images.length === 1) {
-    // Single image display
-    return (
-      <div className="proj-thumb-img">
-        <img src={images[0]} alt={project.name} className="w-full h-full object-cover" />
-        <span className="proj-arrow"><ArrowUpRight size={17} /></span>
-      </div>
-    )
-  }
-
-  // Multiple images - use slider
-  const sliderSettings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    arrows: false,
-  }
+// Project card thumbnail: initial only. Photos open in the gallery slider via the count badge.
+function ProjectImages({ project, index, onOpenGallery }: { project: Project; index: number; onOpenGallery: (p: Project, imgs: string[]) => void }) {
+  const images = (project.images && project.images.length ? project.images : (project.image_url ? [project.image_url] : []))
 
   return (
-    <div className="proj-thumb-slider">
-      <Slider {...sliderSettings}>
-        {images.map((img, i) => (
-          <div key={i}>
-            <img src={img} alt={`${project.name} ${i + 1}`} className="w-full h-full object-cover" />
-          </div>
-        ))}
-      </Slider>
+    <div className={`proj-thumb t${index % 3}`}>
+      <ImageCountBadge count={images.length} label={project.name} onOpen={() => onOpenGallery(project, images)} />
       {project.category && <span className="skill-tag accent-teal">{project.category}</span>}
-      <span className="proj-arrow"><ArrowUpRight size={17} /></span>
+      <span className="proj-initial">{project.name.charAt(0).toUpperCase()}</span>
+      {project.url && <span className="proj-arrow"><ArrowUpRight size={17} /></span>}
     </div>
   )
 }
 
+
 export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
+  const [gallery, setGallery] = useState<{ project: Project; images: string[]; start: number } | null>(null)
+  const openGallery = (project: Project, images: string[], start = 0) => setGallery({ project, images, start })
   const [profile, setProfile] = useState<Profile | null>(null)
   const [skills, setSkills] = useState<Skill[]>([])
   const [experiences, setExperiences] = useState<Experience[]>([])
@@ -329,7 +311,7 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = 'resume.pdf'
+      link.download = 'Vijay_Bhesaniya_Resume.pdf'
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -429,7 +411,7 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
                 <span className="tok-k">const</span> developer = {'{'}
                 {'\n  '}name: <span className="tok-s">"{profile?.name || 'Vijay Bhesaniya'}"</span>,
                 {'\n  '}roles: [
-                {taglineRoles.slice(0, 3).map((r, i, arr) => (
+                {taglineRoles.slice(0, 4).map((r, i, arr) => (
                   <span key={r}>
                     {'\n    '}<span className="tok-s">"{r}"</span>{i < arr.length - 1 ? ',' : ''}
                   </span>
@@ -645,9 +627,11 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
                     images.length === 1 ? (
                       <a href={project.url} target="_blank" rel="noopener noreferrer" className="featured-img-mock block relative group" aria-label={`Open ${project.name}`}>
                         <img src={images[0]} alt={project.name} className="w-full h-auto rounded-xl object-cover" />
+                        <ImageCountBadge count={1} label={project.name} onOpen={() => openGallery(project, images)} />
                       </a>
                     ) : (
-                      <div className="featured-slider">
+                      <div className="featured-slider relative">
+                        <ImageCountBadge count={images.length} label={project.name} onOpen={() => openGallery(project, images)} />
                         <Slider {...{
                           dots: true,
                           infinite: true,
@@ -707,22 +691,37 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
                 ))
               ) : (
                 // Show actual projects when loaded
-                visibleProjects.map((project, index) => (
-                  <a
-                    key={project.id}
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="panel panel-hover proj-card group"
-                  >
-                    <ProjectImages project={project} index={index} />
-                    <div className="p-6">
-                      <h3 className="text-lg font-semibold mb-1.5" style={{ color: 'var(--ink-100)' }}>{project.name}</h3>
-                      {/* <p className="mono text-xs break-all mb-4" style={{ color: 'var(--ink-500)' }}>{(project.url || '').replace('https://', '')}</p> */}
-                      <p className="mono text-xs break-all mb-4" style={{ color: 'var(--ink-500)' }}>{project.description}</p>
+                visibleProjects.map((project, index) => {
+                  const cardContent = (
+                    <>
+                      <ProjectImages project={project} index={index} onOpenGallery={openGallery} />
+                      <div className="p-6">
+                        <h3 className="text-lg font-semibold mb-1.5" style={{ color: 'var(--ink-100)' }}>{project.name}</h3>
+                        {/* <p className="mono text-xs break-all mb-4" style={{ color: 'var(--ink-500)' }}>{(project.url || '').replace('https://', '')}</p> */}
+                        <p className="mono text-xs break-all mb-4" style={{ color: 'var(--ink-500)' }}>{project.description}</p>
+                      </div>
+                    </>
+                  )
+
+                  return project.url ? (
+                    <a
+                      key={project.id}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="panel panel-hover proj-card group"
+                    >
+                      {cardContent}
+                    </a>
+                  ) : (
+                    <div
+                      key={project.id}
+                      className="panel proj-card group"
+                    >
+                      {cardContent}
                     </div>
-                  </a>
-                ))
+                  )
+                })
               )}
             </div>
           </ScrollReveal>
@@ -790,6 +789,19 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
           </ScrollReveal>
         </div>
       </section>
+
+      <AnimatePresence>
+        {gallery && (
+          <ImageGallery
+            images={gallery.images}
+            title={gallery.project.name}
+            category={gallery.project.category}
+            url={gallery.project.url}
+            startIndex={gallery.start}
+            onClose={() => setGallery(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* ═════════════ FOOTER ═════════════ */}
       <footer className="relative pt-10 pb-8 px-6 overflow-hidden" style={{ borderTop: '1px solid var(--border-line)' }}>

@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import ThemeToggle from '../components/ThemeToggle'
+import PalettePicker from '../components/PalettePicker'
 import { isAdminAuthenticated, logoutAdmin } from '../services/authService'
 import { getProjects }       from '../services/projectService'
 import { getContactMessages } from '../services/contactService'
@@ -67,7 +68,7 @@ const statCards = (stats: DashboardStats, nav: (id: string) => void) => [
     label:   'Total Projects',
     value:   stats.totalProjects,
     icon:    FolderOpen,
-    iconBg:  'rgba(13,148,136,0.14)',
+    iconBg:  'rgba(var(--brand-rgb),0.14)',
     iconClr: 'var(--teal-500)',
     badge:   null as null | string,
     onClick: () => nav('projects'),
@@ -257,6 +258,7 @@ export default function AdminDashboard({ darkMode = true, setDarkMode }: AdminDa
           </div>
 
           <div className="flex items-center gap-3">
+            <PalettePicker darkMode={darkMode} />
             {setDarkMode && <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />}
             <Link
               to="/"
@@ -321,7 +323,7 @@ export default function AdminDashboard({ darkMode = true, setDarkMode }: AdminDa
                         {badge && (
                           <span
                             className="text-xs px-2.5 py-1 rounded-full font-semibold"
-                            style={{ background: 'var(--amber-100)', color: 'var(--amber-400)', border: '1px solid rgba(245,158,11,0.35)' }}
+                            style={{ background: 'var(--amber-100)', color: 'var(--amber-400)', border: '1px solid rgba(var(--accent-rgb),0.35)' }}
                           >
                             {badge}
                           </span>

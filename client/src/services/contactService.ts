@@ -60,7 +60,6 @@ export async function markMessageAsRead(id: number): Promise<void> {
 
 export async function deleteMessage(id: number): Promise<void> {
   try {
-    console.log('Attempting to delete message with ID:', id)
     const response = await fetch(`${API_URL}/api/contact/${id}`, {
       method: 'DELETE',
     })
@@ -69,8 +68,6 @@ export async function deleteMessage(id: number): Promise<void> {
       const error = await response.json()
       throw new Error(error.error || 'Failed to delete message')
     }
-
-    console.log('Message deleted successfully')
   } catch (error) {
     console.error('Error deleting message:', error)
     throw new Error('Failed to delete message')

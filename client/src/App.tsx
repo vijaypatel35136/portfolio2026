@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import AppRoutes from './routes/AppRoutes'
 import Scene3D from './components/Scene3D'
 import Tilt3D from './components/Tilt3D'
+import { updateFavicon } from './lib/palette'
 
 function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -27,6 +28,9 @@ function App() {
     try {
       localStorage.setItem('theme', darkMode ? 'dark' : 'light')
     } catch { /* ignore */ }
+
+    // Update favicon color when theme changes
+    updateFavicon()
   }, [darkMode])
 
   /* Keep in sync with OS preference if no saved preference */
@@ -39,6 +43,11 @@ function App() {
     }
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  /* Initialize favicon on app load */
+  useEffect(() => {
+    updateFavicon()
   }, [])
 
   /* Cursor spotlight: feeds --mx/--my to whichever .panel is under the pointer */
