@@ -170,10 +170,31 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
 
   const roleText = useTypewriter(taglineRoles, 80, 40, 1600)
 
+  // Auto-calculated experience: earliest start_date → today (updates every month)
+  const experienceMonthsTotal = (() => {
+    if (!experiences.length) return 0
+    const start = experiences.reduce((min, e) => {
+      const d = new Date(e.start_date)
+      return d < min ? d : min
+    }, new Date(experiences[0].start_date))
+    const now = new Date()
+    let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth())
+    if (now.getDate() < start.getDate()) months -= 1
+    return Math.max(0, months)
+  })()
+  const calcYears = Math.floor(experienceMonthsTotal / 12)
+  const calcMonths = experienceMonthsTotal % 12
+  // Fallback to stored profile values only when no experience entries exist
+  const expYears = experiences.length ? calcYears : (profile?.experience_years || 0)
+  const expMonths = experiences.length ? calcMonths : (profile?.experience_months || 0)
+  const displayYears = experiences.length
+    ? Math.max(calcYears, experienceMonthsTotal > 0 ? 1 : 0)
+    : (profile?.experience_years || 2)
+
   // Format experience duration
   const formatExperience = () => {
-    const years = profile?.experience_years || 0
-    const months = profile?.experience_months || 0
+    const years = expYears
+    const months = expMonths
 
     if (years === 0 && months === 0) return 'entry-level'
     if (years === 0) return `${months} month${months > 1 ? 's' : ''}`
@@ -487,7 +508,7 @@ export default function Home({ darkMode = true, setDarkMode }: HomeProps) {
               </div>
 
               {[
-                { value: `${profile?.experience_years || 2}+`, label: 'Years experience', icon: <Zap size={18} /> },
+                { value: `${displayYears}+`, label: 'Years experience', icon: <Zap size={18} /> },
                 { value: `${projects.length}`, label: 'Projects delivered', icon: <Sparkles size={18} /> },
                 { value: city, label: 'Based in', icon: <MapPin size={18} /> },
                 { value: 'B.E.', label: 'Computer engineering', icon: <GraduationCap size={18} /> },

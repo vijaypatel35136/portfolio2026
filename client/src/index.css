@@ -1372,6 +1372,30 @@ section { position: relative; z-index: 1; padding: 112px 0 80px; }
 .admin-scrim { display: none; }
 
 /* ---------------------------------------------------------------------------
+   CRUD ACTION BUTTONS — small tinted buttons for edit / save / delete / cancel
+   Follows the active palette: teal = edit, green = save, red = delete
+   --------------------------------------------------------------------------- */
+.crud-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 0.8125rem; font-weight: 600; font-family: var(--font-body);
+  cursor: pointer; white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.crud-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.crud-btn.edit   { background: var(--teal-100);  color: var(--teal-500);  border-color: var(--teal-200); }
+.crud-btn.edit:hover   { background: var(--teal-200); }
+.crud-btn.save   { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success-border); }
+.crud-btn.save:hover   { filter: brightness(1.1); }
+.crud-btn.delete { background: var(--color-error-bg);   color: var(--color-error);   border-color: var(--color-error-border); }
+.crud-btn.delete:hover { filter: brightness(1.1); }
+.crud-btn.muted  { background: var(--bg-panel-hover);   color: var(--ink-500); }
+.crud-btn.muted:hover  { color: var(--ink-100); }
+.crud-btn.star   { background: rgba(234, 179, 8, 0.12); color: #eab308; border-color: rgba(234, 179, 8, 0.3); }
+.crud-btn.star:hover   { background: rgba(234, 179, 8, 0.22); }
+
+/* ---------------------------------------------------------------------------
    SCROLL REVEAL ANIMATIONS
    --------------------------------------------------------------------------- */
 

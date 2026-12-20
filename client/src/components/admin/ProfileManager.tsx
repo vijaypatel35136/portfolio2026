@@ -13,9 +13,6 @@ interface ProfileForm {
   linkedin: string
   github: string
   location: string
-  experience_years: number
-  experience_months: number
-  projects_count: number
 }
 
 
@@ -25,7 +22,7 @@ interface ProfileManagerProps {
   darkMode?: boolean
 }
 
-export default function ProfileManager({ onUpdate, onToast, darkMode = true }: ProfileManagerProps) {
+export default function ProfileManager({ onUpdate, onToast }: ProfileManagerProps) {
   const [profile, setProfile] = useState<ProfileForm | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -50,9 +47,6 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
           linkedin: data.linkedin || '',
           github: data.github || '',
           location: data.location || '',
-          experience_years: data.experience_years || 0,
-          experience_months: data.experience_months || 0,
-          projects_count: data.projects_count || 0,
         })
       }
     } catch (err) {
@@ -92,9 +86,6 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
         linkedin: profile.linkedin,
         github: profile.github,
         location: profile.location,
-        experience_years: profile.experience_years,
-        experience_months: profile.experience_months,
-        projects_count: profile.projects_count,
       })
       await fetchProfile()
       onToast?.('Profile updated successfully!', 'success')
@@ -179,25 +170,20 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
 
   if (loading) {
     return (
-      <div className={`rounded-xl border p-8 text-center ${
-        darkMode
-          ? 'bg-navy-800 border-navy-700'
-          : 'bg-white border-gray-200'
-      }`}>
-        <div className="w-16 h-16 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className={`mt-4 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Loading profile...</p>
+      <div className="admin-card p-8 text-center">
+        <div
+          className="w-16 h-16 border-4 rounded-full animate-spin mx-auto"
+          style={{ borderColor: 'var(--teal-500)', borderTopColor: 'transparent' }}
+        />
+        <p className="mt-4 text-sm" style={{ color: 'var(--ink-500)' }}>Loading profile...</p>
       </div>
     )
   }
 
   if (!profile) {
     return (
-      <div className={`rounded-xl border p-8 text-center ${
-        darkMode
-          ? 'bg-navy-800 border-navy-700'
-          : 'bg-white border-gray-200'
-      }`}>
-        <p className="text-red-500">Failed to load profile</p>
+      <div className="admin-card p-8 text-center">
+        <p style={{ color: 'var(--color-error)' }}>Failed to load profile</p>
       </div>
     )
   }
@@ -206,55 +192,35 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`rounded-xl border p-8 ${
-        darkMode
-          ? 'bg-navy-800 border-navy-700'
-          : 'bg-white border-gray-200'
-      }`}
+      className="admin-card p-8"
     >
-      <h2 className={`font-heading text-2xl font-bold mb-6 ${
-        darkMode ? 'text-white' : 'text-navy-800'
-      }`}>Edit Profile</h2>
+      <h2 className="font-heading text-2xl font-bold mb-6" style={{ color: 'var(--ink-100)' }}>Edit Profile</h2>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Full Name</label>
+            <label className="admin-label">Full Name</label>
             <input
               type="text"
               value={profile.name}
               onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
               required
             />
           </div>
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Location</label>
+            <label className="admin-label">Location</label>
             <input
               type="text"
               value={profile.location}
               onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
             />
           </div>
         </div>
 
         <div>
-          <label className={`block text-sm font-semibold mb-2 ${
-            darkMode ? 'text-gray-300' : 'text-navy-800'
-          }`}>Tagline Roles</label>
+          <label className="admin-label">Tagline Roles</label>
           <div className="space-y-2">
             {profile.tagline_roles.map((role, index) => (
               <div key={index} className="flex gap-2">
@@ -262,21 +228,13 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
                   type="text"
                   value={role}
                   onChange={(e) => handleRoleChange(index, e.target.value)}
-                  className={`flex-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input flex-1"
                   placeholder="e.g., Shopify Developer"
                 />
                 <button
                   type="button"
                   onClick={() => removeRole(index)}
-                  className={`px-4 py-2 rounded-lg transition-colors ${
-                    darkMode
-                      ? 'bg-red-900/30 text-red-400 hover:bg-red-900/50'
-                      : 'bg-red-100 text-red-600 hover:bg-red-200'
-                  }`}
+                  className="crud-btn delete"
                 >
                   Remove
                 </button>
@@ -285,11 +243,7 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
             <button
               type="button"
               onClick={addRole}
-              className={`px-4 py-2 rounded-lg transition-colors ${
-                darkMode
-                  ? 'bg-teal-900/30 text-teal-400 hover:bg-teal-900/50'
-                  : 'bg-teal-100 text-teal-700 hover:bg-teal-200'
-              }`}
+              className="crud-btn edit"
             >
               + Add Role
             </button>
@@ -297,135 +251,53 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
         </div>
 
         <div>
-          <label className={`block text-sm font-semibold mb-2 ${
-            darkMode ? 'text-gray-300' : 'text-navy-800'
-          }`}>Summary / Bio</label>
+          <label className="admin-label">Summary / Bio</label>
           <textarea
             value={profile.summary}
             onChange={(e) => setProfile({ ...profile, summary: e.target.value })}
             rows={4}
-            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-              darkMode
-                ? 'bg-navy-700 border-navy-600 text-white'
-                : 'bg-gray-50 border-gray-300 text-black'
-            }`}
+            className="admin-input"
           />
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Email</label>
+            <label className="admin-label">Email</label>
             <input
               type="email"
               value={profile.email}
               onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
             />
           </div>
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Phone</label>
+            <label className="admin-label">Phone</label>
             <input
               type="text"
               value={profile.phone}
               onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
             />
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>LinkedIn URL</label>
+            <label className="admin-label">LinkedIn URL</label>
             <input
               type="url"
               value={profile.linkedin}
               onChange={(e) => setProfile({ ...profile, linkedin: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
             />
           </div>
           <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>GitHub / Portfolio URL</label>
+            <label className="admin-label">GitHub / Portfolio URL</label>
             <input
               type="url"
               value={profile.github}
               onChange={(e) => setProfile({ ...profile, github: e.target.value })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
-            />
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Years of Experience</label>
-            <input
-              type="number"
-              min={0}
-              value={profile.experience_years}
-              onChange={(e) => setProfile({ ...profile, experience_years: parseInt(e.target.value) || 0 })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
-            />
-          </div>
-          <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Months of Experience</label>
-            <input
-              type="number"
-              min={0}
-              max={11}
-              value={profile.experience_months}
-              onChange={(e) => setProfile({ ...profile, experience_months: parseInt(e.target.value) || 0 })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
-            />
-          </div>
-          <div>
-            <label className={`block text-sm font-semibold mb-2 ${
-              darkMode ? 'text-gray-300' : 'text-navy-800'
-            }`}>Projects Completed</label>
-            <input
-              type="number"
-              min={0}
-              value={profile.projects_count}
-              onChange={(e) => setProfile({ ...profile, projects_count: parseInt(e.target.value) || 0 })}
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                darkMode
-                  ? 'bg-navy-700 border-navy-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-black'
-              }`}
+              className="admin-input"
             />
           </div>
         </div>
@@ -434,11 +306,7 @@ export default function ProfileManager({ onUpdate, onToast, darkMode = true }: P
           <button
             type="submit"
             disabled={saving}
-            className={`flex items-center gap-2 px-6 py-3 rounded-lg transition-colors disabled:opacity-50 ${
-              darkMode
-                ? 'bg-teal-600 text-white hover:bg-teal-700'
-                : 'bg-teal-500 text-white hover:bg-teal-600'
-            }`}
+            className="btn-primary flex items-center gap-2 px-6 py-3"
           >
             {saving ? (
               <>

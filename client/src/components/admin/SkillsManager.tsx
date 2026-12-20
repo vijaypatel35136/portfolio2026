@@ -16,7 +16,7 @@ interface SkillsManagerProps {
   darkMode?: boolean
 }
 
-export default function SkillsManager({ onUpdate, onToast, darkMode = true }: SkillsManagerProps) {
+export default function SkillsManager({ onUpdate, onToast }: SkillsManagerProps) {
   const [skills, setSkills] = useState<Skill[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -86,13 +86,12 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
 
   if (loading) {
     return (
-      <div className={`rounded-xl border p-8 text-center ${
-        darkMode
-          ? 'bg-navy-800 border-navy-700'
-          : 'bg-white border-gray-200'
-      }`}>
-        <div className="w-16 h-16 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className={`mt-4 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Loading skills...</p>
+      <div className="admin-card p-8 text-center">
+        <div
+          className="w-16 h-16 border-4 rounded-full animate-spin mx-auto"
+          style={{ borderColor: 'var(--teal-500)', borderTopColor: 'transparent' }}
+        />
+        <p className="mt-4 text-sm" style={{ color: 'var(--ink-500)' }}>Loading skills...</p>
       </div>
     )
   }
@@ -108,16 +107,10 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
       />
 
       <div className="flex justify-between items-center">
-        <h2 className={`font-heading text-2xl font-bold ${
-          darkMode ? 'text-white' : 'text-navy-800'
-        }`}>Skills Manager</h2>
+        <h2 className="font-heading text-2xl font-bold" style={{ color: 'var(--ink-100)' }}>Skills Manager</h2>
         <button
           onClick={() => setShowAddForm(!showAddForm)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-            darkMode
-              ? 'bg-teal-600 text-white hover:bg-teal-700'
-              : 'bg-teal-500 text-white hover:bg-teal-600'
-          }`}
+          className="btn-primary flex items-center gap-2 px-5 py-2.5"
         >
           <Plus size={18} />
           Add Skill
@@ -128,47 +121,29 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`rounded-xl border p-6 ${
-            darkMode
-              ? 'bg-navy-800 border-navy-700'
-              : 'bg-white border-gray-200'
-          }`}
+          className="admin-card p-6"
         >
-          <h3 className={`font-heading text-lg font-semibold mb-4 ${
-            darkMode ? 'text-white' : 'text-navy-800'
-          }`}>Add New Skill</h3>
+          <h3 className="font-heading text-lg font-semibold mb-4" style={{ color: 'var(--ink-100)' }}>Add New Skill</h3>
           <form onSubmit={handleAdd} className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>Skill Name</label>
+                <label className="admin-label">Skill Name</label>
                 <input
                   type="text"
                   value={formData.skill}
                   onChange={(e) => setFormData({ ...formData, skill: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>Category</label>
+                <label className="admin-label">Category</label>
                 <input
                   type="text"
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   placeholder="e.g., Frontend, Backend"
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
@@ -177,22 +152,14 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className={`px-4 py-2 border rounded-lg transition-colors ${
-                  darkMode
-                    ? 'border-navy-600 text-gray-300 hover:bg-navy-700'
-                    : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-                }`}
+                className="btn-ghost px-5 py-2"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className={`px-4 py-2 rounded-lg transition-colors disabled:opacity-50 ${
-                  darkMode
-                    ? 'bg-teal-600 text-white hover:bg-teal-700'
-                    : 'bg-teal-500 text-white hover:bg-teal-600'
-                }`}
+                className="btn-primary px-5 py-2"
               >
                 {saving ? 'Saving...' : 'Add Skill'}
               </button>
@@ -203,25 +170,19 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
 
       <div className="grid md:grid-cols-2 gap-6">
         {Object.entries(groupedSkills).map(([category, skillList]) => (
-          <div key={category} className={`rounded-xl border p-6 shadow-sm ${
-            darkMode
-              ? 'bg-navy-800 border-navy-700'
-              : 'bg-white border-gray-200'
-          }`}>
-            <h3 className={`font-heading text-lg font-bold mb-4 pb-2 border-b ${
-              darkMode
-                ? 'text-white border-navy-700'
-                : 'text-navy-800 border-gray-100'
-            }`}>
+          <div key={category} className="admin-card p-6">
+            <h3
+              className="font-heading text-lg font-bold mb-4 pb-2 border-b"
+              style={{ color: 'var(--ink-100)', borderColor: 'var(--border-line)' }}
+            >
               {category}
             </h3>
             <div className="space-y-3">
               {skillList.map((skill) => (
                 <div
                   key={skill.id}
-                  className={`flex items-center justify-between p-3 rounded-lg ${
-                    darkMode ? 'bg-navy-700' : 'bg-gray-50'
-                  }`}
+                  className="flex items-center justify-between p-3 rounded-lg"
+                  style={{ background: 'var(--bg-panel-2)' }}
                 >
                   {editingId === skill.id ? (
                     <div className="flex gap-2 w-full">
@@ -229,11 +190,7 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
                         type="text"
                         defaultValue={skill.skill}
                         id={`skill-${skill.id}`}
-                        className={`flex-1 px-3 py-1.5 border rounded text-sm ${
-                          darkMode
-                            ? 'bg-navy-600 border-navy-500 text-white'
-                            : 'bg-white border-gray-300 text-black'
-                        }`}
+                        className="admin-input flex-1 !py-1.5 !px-3 text-sm"
                       />
                       <button
                         disabled={saving}
@@ -241,46 +198,30 @@ export default function SkillsManager({ onUpdate, onToast, darkMode = true }: Sk
                           const input = document.getElementById(`skill-${skill.id}`) as HTMLInputElement
                           handleUpdate(skill.id, { category: skill.category, skill: input.value })
                         }}
-                        className={`p-2 rounded transition-colors disabled:opacity-50 ${
-                          darkMode
-                            ? 'text-green-400 hover:bg-green-900/30'
-                            : 'text-green-600 hover:bg-green-50'
-                        }`}
+                        className="crud-btn save"
                       >
                         <Save size={16} />
                       </button>
                       <button
                         onClick={() => setEditingId(null)}
-                        className={`p-2 rounded transition-colors ${
-                          darkMode
-                            ? 'text-gray-400 hover:bg-navy-600'
-                            : 'text-gray-600 hover:bg-gray-50'
-                        }`}
+                        className="crud-btn muted"
                       >
                         <X size={16} />
                       </button>
                     </div>
                   ) : (
                     <>
-                      <span className={darkMode ? 'text-gray-300' : 'text-gray-700'}>{skill.skill}</span>
+                      <span className="text-sm" style={{ color: 'var(--ink-300)' }}>{skill.skill}</span>
                       <div className="flex gap-2">
                         <button
                           onClick={() => setEditingId(skill.id)}
-                          className={`p-2 rounded transition-colors ${
-                            darkMode
-                              ? 'text-blue-400 hover:bg-blue-900/30'
-                              : 'text-blue-600 hover:bg-blue-50'
-                          }`}
+                          className="crud-btn edit"
                         >
                           <Edit2 size={16} />
                         </button>
                         <button
                           onClick={() => setDeleteId(skill.id)}
-                          className={`p-2 rounded transition-colors ${
-                            darkMode
-                              ? 'text-red-400 hover:bg-red-900/30'
-                              : 'text-red-600 hover:bg-red-50'
-                          }`}
+                          className="crud-btn delete"
                         >
                           <Trash2 size={16} />
                         </button>

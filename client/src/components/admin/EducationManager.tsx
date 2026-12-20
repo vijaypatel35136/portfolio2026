@@ -21,7 +21,7 @@ interface EducationManagerProps {
   darkMode?: boolean
 }
 
-export default function EducationManager({ onUpdate, onToast, darkMode = true }: EducationManagerProps) {
+export default function EducationManager({ onUpdate, onToast }: EducationManagerProps) {
   const [educations, setEducations] = useState<Education[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -121,13 +121,12 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
 
   if (loading) {
     return (
-      <div className={`rounded-xl border p-8 text-center ${
-        darkMode
-          ? 'bg-navy-800 border-navy-700'
-          : 'bg-white border-gray-200'
-      }`}>
-        <div className="w-16 h-16 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className={`mt-4 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Loading education...</p>
+      <div className="admin-card p-8 text-center">
+        <div
+          className="w-16 h-16 border-4 rounded-full animate-spin mx-auto"
+          style={{ borderColor: 'var(--teal-500)', borderTopColor: 'transparent' }}
+        />
+        <p className="mt-4 text-sm" style={{ color: 'var(--ink-500)' }}>Loading education...</p>
       </div>
     )
   }
@@ -143,16 +142,10 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
       />
 
       <div className="flex justify-between items-center">
-        <h2 className={`font-heading text-2xl font-bold ${
-          darkMode ? 'text-white' : 'text-navy-800'
-        }`}>Education Manager</h2>
+        <h2 className="font-heading text-2xl font-bold" style={{ color: 'var(--ink-100)' }}>Education Manager</h2>
         <button
           onClick={() => setShowAddForm(!showAddForm)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-            darkMode
-              ? 'bg-teal-600 text-white hover:bg-teal-700'
-              : 'bg-teal-500 text-white hover:bg-teal-600'
-          }`}
+          className="btn-primary flex items-center gap-2 px-5 py-2.5"
         >
           <Plus size={18} />
           Add Education
@@ -163,138 +156,88 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`rounded-xl border p-6 ${
-            darkMode
-              ? 'bg-navy-800 border-navy-700'
-              : 'bg-white border-gray-200'
-          }`}
+          className="admin-card p-6"
         >
-          <h3 className={`font-heading text-lg font-semibold mb-4 ${
-            darkMode ? 'text-white' : 'text-navy-800'
-          }`}>Add New Education</h3>
+          <h3 className="font-heading text-lg font-semibold mb-4" style={{ color: 'var(--ink-100)' }}>Add New Education</h3>
           <form onSubmit={handleAdd} className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>Degree</label>
+                <label className="admin-label">Degree</label>
                 <input
                   type="text"
                   value={formData.degree}
                   onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
                   placeholder="e.g., Bachelor of Computer Science"
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>Institution</label>
+                <label className="admin-label">Institution</label>
                 <input
                   type="text"
                   value={formData.institution}
                   onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
                   placeholder="e.g., University of Technology"
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
             </div>
             <div>
-              <label className={`block text-sm font-semibold mb-2 ${
-                darkMode ? 'text-gray-300' : 'text-navy-800'
-              }`}>Location</label>
+              <label className="admin-label">Location</label>
               <input
                 type="text"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                 placeholder="e.g., Ahmedabad, Gujarat"
-                className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                  darkMode
-                    ? 'bg-navy-700 border-navy-600 text-white'
-                    : 'bg-gray-50 border-gray-300 text-black'
-                }`}
+                className="admin-input"
               />
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>Start Date</label>
+                <label className="admin-label">Start Date</label>
                 <input
                   type="date"
                   value={formData.start_date}
                   onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${
-                  darkMode ? 'text-gray-300' : 'text-navy-800'
-                }`}>End Date</label>
+                <label className="admin-label">End Date</label>
                 <input
                   type="date"
                   value={formData.end_date}
                   onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                    darkMode
-                      ? 'bg-navy-700 border-navy-600 text-white'
-                      : 'bg-gray-50 border-gray-300 text-black'
-                  }`}
+                  className="admin-input"
                   required
                 />
               </div>
             </div>
             <div>
-              <label className={`block text-sm font-semibold mb-2 ${
-                darkMode ? 'text-gray-300' : 'text-navy-800'
-              }`}>Description</label>
+              <label className="admin-label">Description</label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 rows={3}
                 placeholder="Describe your studies, achievements, etc."
-                className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
-                  darkMode
-                    ? 'bg-navy-700 border-navy-600 text-white'
-                    : 'bg-gray-50 border-gray-300 text-black'
-                }`}
+                className="admin-input"
               />
             </div>
             <div className="flex gap-2 justify-end">
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className={`px-4 py-2 border rounded-lg transition-colors ${
-                  darkMode
-                    ? 'border-navy-600 text-gray-300 hover:bg-navy-700'
-                    : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-                }`}
+                className="btn-ghost px-5 py-2"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className={`px-4 py-2 rounded-lg transition-colors disabled:opacity-50 ${
-                  darkMode
-                    ? 'bg-teal-600 text-white hover:bg-teal-700'
-                    : 'bg-teal-500 text-white hover:bg-teal-600'
-                }`}
+                className="btn-primary px-5 py-2"
               >
                 {saving ? 'Saving...' : 'Add Education'}
               </button>
@@ -305,11 +248,7 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
 
       <div className="space-y-4">
         {educations.map((edu) => (
-          <div key={edu.id} className={`rounded-xl border p-6 ${
-            darkMode
-              ? 'bg-navy-800 border-navy-700'
-              : 'bg-white border-gray-200'
-          }`}>
+          <div key={edu.id} className="admin-card p-6">
             {editingId === edu.id ? (
               <div className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
@@ -317,22 +256,14 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                     type="text"
                     value={edu.degree}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, degree: e.target.value } : item))}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                     placeholder="Degree"
                   />
                   <input
                     type="text"
                     value={edu.institution}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, institution: e.target.value } : item))}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                     placeholder="Institution"
                   />
                 </div>
@@ -341,22 +272,14 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                     type="text"
                     value={edu.location}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, location: e.target.value } : item))}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                     placeholder="Location"
                   />
                   <input
                     type="date"
                     value={edu.start_date}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, start_date: e.target.value } : item))}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                   />
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
@@ -364,21 +287,13 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                     type="date"
                     value={edu.end_date || ''}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, end_date: e.target.value || null } : item))}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                   />
                   <textarea
                     value={edu.description || ''}
                     onChange={(e) => setEducations(educations.map((item) => item.id === edu.id ? { ...item, description: e.target.value } : item))}
                     rows={2}
-                    className={`px-3 py-2 border rounded text-sm ${
-                      darkMode
-                        ? 'bg-navy-700 border-navy-600 text-white'
-                        : 'bg-white border-gray-300 text-black'
-                    }`}
+                    className="admin-input text-sm"
                     placeholder="Description"
                   />
                 </div>
@@ -386,21 +301,13 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                   <button
                     onClick={() => handleUpdate(edu.id)}
                     disabled={saving}
-                    className={`p-2 rounded transition-colors disabled:opacity-50 ${
-                      darkMode
-                        ? 'text-green-400 hover:bg-green-900/30'
-                        : 'text-green-600 hover:bg-green-50'
-                    }`}
+                    className="crud-btn save"
                   >
                     <Save size={18} />
                   </button>
                   <button
                     onClick={() => setEditingId(null)}
-                    className={`p-2 rounded transition-colors ${
-                      darkMode
-                        ? 'text-gray-400 hover:bg-navy-700'
-                        : 'text-gray-600 hover:bg-gray-50'
-                    }`}
+                    className="crud-btn muted"
                   >
                     <X size={18} />
                   </button>
@@ -410,26 +317,17 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
               <>
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-lg ${
-                      darkMode
-                        ? 'bg-teal-900/30 text-teal-400'
-                        : 'bg-teal-100 text-teal-700'
-                    }`}>
+                    <div
+                      className="p-3 rounded-lg"
+                      style={{ background: 'var(--teal-100)', color: 'var(--teal-500)' }}
+                    >
                       <GraduationCap size={24} />
                     </div>
                     <div>
-                      <h3 className={`font-heading text-lg font-bold ${
-                        darkMode ? 'text-white' : 'text-navy-800'
-                      }`}>{edu.degree}</h3>
-                      <p className={`font-semibold ${
-                        darkMode ? 'text-teal-400' : 'text-teal-600'
-                      }`}>{edu.institution}</p>
-                      <p className={`text-sm ${
-                        darkMode ? 'text-gray-400' : 'text-gray-600'
-                      }`}>{edu.location}</p>
-                      <p className={`text-sm mt-1 ${
-                        darkMode ? 'text-gray-500' : 'text-gray-500'
-                      }`}>
+                      <h3 className="font-heading text-lg font-bold" style={{ color: 'var(--ink-100)' }}>{edu.degree}</h3>
+                      <p className="font-semibold" style={{ color: 'var(--teal-500)' }}>{edu.institution}</p>
+                      <p className="text-sm" style={{ color: 'var(--ink-500)' }}>{edu.location}</p>
+                      <p className="text-sm mt-1" style={{ color: 'var(--ink-700)' }}>
                         {edu.start_date} – {edu.end_date || 'Present'}
                       </p>
                     </div>
@@ -437,21 +335,13 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                   <div className="flex gap-2">
                     <button
                       onClick={() => setEditingId(edu.id)}
-                      className={`p-2 rounded transition-colors ${
-                        darkMode
-                          ? 'text-blue-400 hover:bg-blue-900/30'
-                          : 'text-blue-600 hover:bg-blue-50'
-                      }`}
+                      className="crud-btn edit"
                     >
                       <Edit2 size={18} />
                     </button>
                     <button
                       onClick={() => setDeleteId(edu.id)}
-                      className={`p-2 rounded transition-colors ${
-                        darkMode
-                          ? 'text-red-400 hover:bg-red-900/30'
-                          : 'text-red-600 hover:bg-red-50'
-                      }`}
+                      className="crud-btn delete"
                     >
                       <Trash2 size={18} />
                     </button>
@@ -459,7 +349,7 @@ export default function EducationManager({ onUpdate, onToast, darkMode = true }:
                 </div>
                 {edu.description && (
                   <div className="pl-16">
-                    <p className={darkMode ? 'text-gray-400' : 'text-gray-700'}>{edu.description}</p>
+                    <p className="text-sm" style={{ color: 'var(--ink-300)' }}>{edu.description}</p>
                   </div>
                 )}
               </>
