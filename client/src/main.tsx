@@ -4,6 +4,8 @@ import { HashRouter } from 'react-router-dom'
 import App from './App'
 import './index.css'
 import './palettes.css'
+import { startAutoRotate } from './lib/palette'
+import { startSceneAuto } from './lib/scene'
 import './styles3d.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -13,3 +15,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </HashRouter>
   </React.StrictMode>
 )
+
+startAutoRotate()
+startSceneAuto()
