@@ -38,16 +38,64 @@ export function getStoredPalette(): PaletteId {
   return 'teal'
 }
 
+export const AUTO_INTERVAL_MS = 60_000
+const AUTO_KEY = 'palette-auto'
+
+/**
+ * Applies a palette as a hard cut: only the colours change, nothing fades or animates.
+ * CSS transitions are switched off for the single frame in which the colour tokens swap.
+ */
 export function applyPalette(id: PaletteId) {
   const html = document.documentElement
+  html.classList.add('palette-instant')
   if (id === 'teal') html.removeAttribute('data-palette')
   else html.setAttribute('data-palette', id)
+  void html.offsetWidth // flush styles while transitions are disabled
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('palette-instant')))
   try { localStorage.setItem(KEY, id) } catch { /* ignore */ }
   window.dispatchEvent(new CustomEvent('palettechange', { detail: id }))
 
   // Update favicon color based on palette
   updateFavicon(id)
 }
+
+/* ───────── Auto-change: next palette every minute ───────── */
+let timer: ReturnType<typeof setInterval> | undefined
+let nextAt = Date.now() + AUTO_INTERVAL_MS
+
+export function getAuto(): boolean {
+  try {
+    const v = localStorage.getItem(AUTO_KEY)
+    return !(v === '0' || v === 'off' || v === 'false')
+  } catch { return true }
+}
+
+export function getNextChangeAt(): number { return nextAt }
+
+export function nextPaletteId(current: PaletteId): PaletteId {
+  const i = PALETTES.findIndex(p => p.id === current)
+  return PALETTES[(i + 1) % PALETTES.length].id
+}
+
+function schedule() {
+  if (timer) clearInterval(timer)
+  timer = undefined
+  if (!getAuto()) return
+  nextAt = Date.now() + AUTO_INTERVAL_MS
+  timer = setInterval(() => {
+    applyPalette(nextPaletteId(getStoredPalette()))
+    nextAt = Date.now() + AUTO_INTERVAL_MS
+  }, AUTO_INTERVAL_MS)
+}
+
+export function setAuto(on: boolean) {
+  try { localStorage.setItem(AUTO_KEY, on ? '1' : '0') } catch { /* ignore */ }
+  schedule()
+  window.dispatchEvent(new CustomEvent('paletteautochange', { detail: on }))
+}
+
+/** Call once at start-up (main.tsx). */
+export function startAutoRotate() { schedule() }
 
 export function updateFavicon(id?: PaletteId) {
   const paletteId = id || getStoredPalette()
