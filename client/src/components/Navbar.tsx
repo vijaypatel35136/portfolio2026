@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import ThemeToggle from './ThemeToggle'
 import PalettePicker from './PalettePicker'
+import ScenePicker from './ScenePicker'
 
 interface NavbarProps {
   darkMode: boolean
@@ -137,6 +138,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
           </div>
 
           <PalettePicker darkMode={darkMode} className="pal-navbar" />
+          <ScenePicker className="pal-navbar" />
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
 
           <a
@@ -197,6 +199,10 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
                 <div className="mt-2 pt-3 px-2" style={{ borderTop: '1px solid var(--border-line)' }}>
                   <p className="palette-title mono">Colour palette</p>
                   <PalettePicker darkMode={darkMode} variant="grid" />
+                </div>
+                <div className="mt-2 pt-3 px-2" style={{ borderTop: '1px solid var(--border-line)' }}>
+                  <p className="palette-title mono">Background animation</p>
+                  <ScenePicker variant="grid" />
                 </div>
                 <div className="mt-2 pt-3 px-4 flex items-center" style={{ borderTop: '1px solid var(--border-line)' }}>
                   <Link
