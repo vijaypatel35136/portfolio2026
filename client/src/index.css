@@ -1698,3 +1698,58 @@ section { position: relative; z-index: 1; padding: 112px 0 80px; }
 
 /* badge on the initial-only card thumbnail sits bottom-right (tag = top-left, arrow = top-right, initial = bottom-left) */
 .proj-thumb .img-count-badge { top: auto; bottom: 14px; left: auto; right: 14px; }
+
+
+/* ---------------------------------------------------------------------------
+   AUTO-CHANGE PALETTE (every 1 min)
+   --------------------------------------------------------------------------- */
+.palette-btn { position: relative; }
+.palette-auto-dot {
+  position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--amber-400); box-shadow: 0 0 0 2px var(--bg-panel-2); animation: palette-pulse 2s ease-in-out infinite;
+}
+@keyframes palette-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .6; } }
+.palette-auto {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 6px; padding: 10px;
+  border-radius: var(--radius-md); cursor: pointer; text-align: left;
+  background: var(--bg-panel-2); border: 1px solid var(--border-line); color: var(--ink-200);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.palette-auto:hover { border-color: var(--teal-500); }
+.palette-auto.is-on { border-color: rgba(var(--brand-rgb), 0.55); background: var(--teal-100); }
+.palette-auto-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.palette-auto-text b { font-size: 12.5px; font-weight: 600; color: var(--ink-100); }
+.palette-auto-text small { font-size: 10.5px; color: var(--ink-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.palette-switch { width: 34px; height: 20px; border-radius: 999px; flex-shrink: 0; background: var(--border-strong); position: relative; transition: background var(--transition-fast); }
+.palette-switch span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); transition: transform var(--transition-fast); }
+.palette-auto.is-on .palette-switch { background: var(--teal-500); }
+.palette-auto.is-on .palette-switch span { transform: translateX(14px); }
+
+/* Palette changes are a hard cut: no colour fades while the tokens swap */
+html.palette-instant, html.palette-instant *, html.palette-instant *::before, html.palette-instant *::after {
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   BACKGROUND-ANIMATION PICKER (navbar)
+   --------------------------------------------------------------------------- */
+.anim-list { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.anim-pop { width: min(300px, 92vw); }
+.anim-glyph {
+  width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--teal-100); color: var(--teal-500); border: 1px solid var(--teal-200);
+}
+.palette-opt.is-active .anim-glyph svg { margin-left: 0; }
+.anim-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; line-height: 1.25; }
+.anim-text small { font-size: 10.5px; font-weight: 400; color: var(--ink-500); }
+
+/* Mobile menu: it is taller than a phone screen (links + palettes + background animations),
+   so let it scroll inside the viewport instead of running off the bottom. */
+.nav-sheet {
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
