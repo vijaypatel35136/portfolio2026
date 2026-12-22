@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Palette, Check } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { PALETTES, PaletteId, applyPalette, getStoredPalette } from '../lib/palette'
+import {
+  PALETTES, PaletteId, applyPalette, getStoredPalette,
+  getAuto, setAuto, nextPaletteId, getNextChangeAt,
+} from '../lib/palette'
 
 interface PalettePickerProps {
   darkMode: boolean
@@ -22,11 +25,50 @@ function usePalette() {
     window.addEventListener('palettechange', onChange)
     return () => window.removeEventListener('palettechange', onChange)
   }, [])
-  return [active, (id: PaletteId) => applyPalette(id)] as const
+  return [active, (id: PaletteId) => { setAuto(false); applyPalette(id) }] as const
+}
+
+function useAuto() {
+  const [auto, setA] = useState(getAuto)
+  useEffect(() => {
+    const on = (e: Event) => setA((e as CustomEvent<boolean>).detail)
+    window.addEventListener('paletteautochange', on)
+    return () => window.removeEventListener('paletteautochange', on)
+  }, [])
+  return auto
+}
+
+/** Switch + live countdown to the next automatic change. */
+function AutoRow({ auto, active }: { auto: boolean; active: PaletteId }) {
+  const [left, setLeft] = useState(0)
+  useEffect(() => {
+    if (!auto) return
+    const t = () => setLeft(Math.max(0, Math.round((getNextChangeAt() - Date.now()) / 1000)))
+    t(); const id = window.setInterval(t, 1000)
+    return () => window.clearInterval(id)
+  }, [auto, active])
+  const next = PALETTES.find(p => p.id === nextPaletteId(active))
+  const mm = Math.floor(left / 60), ss = String(left % 60).padStart(2, '0')
+  return (
+    <button
+      type="button"
+      className={`palette-auto ${auto ? 'is-on' : ''}`}
+      role="switch"
+      aria-checked={auto}
+      onClick={() => setAuto(!auto)}
+    >
+      <span className="palette-switch"><span /></span>
+      <span className="palette-auto-text">
+        <b>Auto-change · every 1 min</b>
+        <small className="mono">{auto ? `Next: ${next?.label} in ${mm}:${ss}` : 'Off — tap to cycle palettes'}</small>
+      </span>
+    </button>
+  )
 }
 
 export default function PalettePicker({ darkMode, variant = 'popover', className = '' }: PalettePickerProps) {
   const [active, choose] = usePalette()
+  const auto = useAuto()
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
 
@@ -85,6 +127,7 @@ export default function PalettePicker({ darkMode, variant = 'popover', className
             {p.id === active && <Check size={14} strokeWidth={3} />}
           </button>
         ))}
+        <div style={{ gridColumn: '1 / -1' }}><AutoRow auto={auto} active={active} /></div>
       </div>
     )
   }
@@ -100,6 +143,7 @@ export default function PalettePicker({ darkMode, variant = 'popover', className
         aria-expanded={open}
       >
         <Palette size={15} strokeWidth={2.2} />
+        {auto && <span className="palette-auto-dot" aria-hidden />}
       </button>
 
       <AnimatePresence>
@@ -129,6 +173,7 @@ export default function PalettePicker({ darkMode, variant = 'popover', className
               </button>
             ))}
             </div>
+            <AutoRow auto={auto} active={active} />
           </motion.div>
         )}
       </AnimatePresence>
